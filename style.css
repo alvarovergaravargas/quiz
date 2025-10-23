@@ -1,0 +1,166 @@
+/* style.css */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #333333; /* Fondo oscuro */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.quiz-container {
+    background-color: #2e2e2e;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+    width: 90%;
+    max-width: 650px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#question {
+    font-size: 1.6em;
+    font-weight: 600;
+    margin-bottom: 20px;
+    min-height: 40px; /* Evita que el layout se mueva al cambiar el texto */
+}
+
+/* Barra de progreso animada */
+.progress {
+    height: 12px;
+    background-color: #555;
+    border-radius: 6px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: #4CAF50; /* Color de llenado (verde) */
+    transition: width 0.3s ease-in-out;
+}
+
+/* Diseño de la Cuadrícula de Opciones (Estilo Kahoot!) */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.option-btn {
+    padding: 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+    text-align: center; 
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3); /* Sombra para darle profundidad */
+}
+
+/* Colores de las opciones (Estilo Kahoot!) */
+.option-btn:nth-child(1) { background-color: #fe0000; } /* Rojo */
+.option-btn:nth-child(2) { background-color: #0000ff; } /* Azul */
+.option-btn:nth-child(3) { background-color: #ff9900; } /* Naranja/Amarillo */
+.option-btn:nth-child(4) { background-color: #008000; } /* Verde */
+
+.option-btn:hover:not(:disabled) {
+    transform: scale(1.03); 
+    opacity: 0.9;
+}
+
+/* Animaciones de Retroalimentación */
+.correct {
+    background-color: #00cc00 !important; /* Verde brillante */
+    animation: correct-pulse 0.5s ease-in-out;
+    box-shadow: 0 4px 0 rgba(0, 50, 0, 0.5); 
+}
+
+.incorrect {
+    background-color: #cc0000 !important; /* Rojo brillante */
+    animation: shake 0.5s;
+    box-shadow: 0 4px 0 rgba(50, 0, 0, 0.5); 
+}
+
+/* Keyframes para animaciones */
+@keyframes correct-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+/* Mensajes de Feedback Final */
+.feedback-message {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #3e3e3e;
+    text-align: center;
+}
+
+.final-score-text {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #4CAF50;
+    margin-bottom: 10px;
+}
+
+.feedback-title {
+    font-size: 1.2em;
+    color: #ff9900; 
+    margin: 10px 0;
+}
+
+.feedback-recommendation {
+    font-size: 0.95em;
+    line-height: 1.5;
+    color: #cccccc;
+    padding: 10px;
+    border-left: 4px solid #0000ff; /* Línea azul para destacar */
+}
+
+/* Botón Siguiente/Reiniciar */
+#next-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background-color: #007bff; /* Azul primario */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    margin-top: 20px;
+    box-shadow: 0 4px 0 #0056b3;
+}
+
+#next-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #0056b3;
+}
+
+.hidden {
+    display: none;
+}
